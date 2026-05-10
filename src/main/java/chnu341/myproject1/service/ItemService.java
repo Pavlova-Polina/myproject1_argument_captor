@@ -30,8 +30,14 @@ public class ItemService {
 
     public List<Item> getAll() {return itemRepository.findAll();}
     public Item getById(String id) { return itemRepository.findById(id).orElse(null);}
-    public Item create(Item item) { return itemRepository.save(item); }
     public Item update(Item item) { return itemRepository.save(item);}
     public void delById(String id) {itemRepository.deleteById(id);}
 
+
+    public Item create(Item item) {
+        if (itemRepository.existsById(item.getId() != null ? item.getId() : "")) {
+            return null;
+        }
+        return itemRepository.save(item);
+    }
 }
