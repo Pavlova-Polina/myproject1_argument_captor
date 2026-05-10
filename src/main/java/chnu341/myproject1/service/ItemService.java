@@ -5,7 +5,7 @@ import chnu341.myproject1.repository.ItemRepository;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
+import chnu341.myproject1.request.ItemCreateRequest;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,7 +30,12 @@ public class ItemService {
 
     public List<Item> getAll() {return itemRepository.findAll();}
     public Item getById(String id) { return itemRepository.findById(id).orElse(null);}
-    public Item update(Item item) { return itemRepository.save(item);}
+    public Item update(Item item) {
+        if (item.getId() == null) {
+            return null;
+        }
+        return itemRepository.save(item);
+    }
     public void delById(String id) {itemRepository.deleteById(id);}
 
 
@@ -38,6 +43,10 @@ public class ItemService {
         if (itemRepository.existsById(item.getId() != null ? item.getId() : "")) {
             return null;
         }
+        return itemRepository.save(item);
+    }
+    public Item createByRequest(ItemCreateRequest request) {
+        Item item = new Item(request.name(), request.code(), request.description());
         return itemRepository.save(item);
     }
 }
